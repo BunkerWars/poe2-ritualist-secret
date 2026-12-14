@@ -3,184 +3,462 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Queen's Procession — Ritualist Hidden Notable (Datamined)</title>
+<title>Devotion to the King · Ritualist Hidden Notable · Queen's Procession</title>
+<meta name="description" content="Datamined: the Ritualist's hidden notable Devotion to the King, its skill Queen's Procession, how to unlock it, full gem levels, build, gear and Path of Building code.">
+<meta property="og:title" content="Devotion to the King · Ritualist Hidden Notable">
+<meta property="og:description" content="Queen's Procession: sprint as a locust swarm. Unlock path, 40 gem levels, calculator, build and PoB code.">
+<meta property="og:image" content="img/ritualist.webp">
+<link rel="icon" href="img/queens_procession.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#14110f; --panel:#1e1a17; --line:#3a322b; --fg:#e8dfd3; --muted:#a3968a; --accent:#c9a24a; --red:#c0503f; }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 system-ui, Segoe UI, sans-serif; }
-  main { max-width:960px; margin:0 auto; padding:24px 16px 64px; }
-  h1 { font-size:26px; margin:0 0 4px; color:var(--accent); }
-  h2 { font-size:18px; margin:32px 0 10px; border-bottom:1px solid var(--line); padding-bottom:4px; }
-  .sub { color:var(--muted); margin:0 0 16px; }
-  .note { background:#2a1d17; border-left:3px solid var(--red); padding:10px 12px; margin:12px 0; }
-  .panel { background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:14px 16px; }
-  table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
-  th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); }
-  th { color:var(--muted); font-weight:600; }
-  tr.sel td { background:#3a2f1c; }
-  code { background:#2a241f; padding:1px 4px; border-radius:3px; font-size:13px; }
-  ol, ul { padding-left:20px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:10px; margin-top:12px; }
-  .stat { background:#25201c; border:1px solid var(--line); border-radius:6px; padding:8px 10px; }
-  .stat b { display:block; font-size:20px; color:var(--accent); }
-  .stat span { color:var(--muted); font-size:13px; }
-  label { display:inline-flex; gap:8px; align-items:center; margin-right:18px; }
-  input[type=number] { width:70px; background:#25201c; color:var(--fg); border:1px solid var(--line); border-radius:4px; padding:3px 6px; }
-  input[type=range] { width:220px; }
-  .scroll { max-height:420px; overflow:auto; }
-  textarea { width:100%; background:#25201c; color:var(--fg); border:1px solid var(--line); border-radius:4px; padding:6px; font:12px/1.4 monospace; word-break:break-all; }
-  button { background:var(--accent); color:#14110f; border:0; border-radius:4px; padding:5px 12px; font-weight:600; cursor:pointer; margin-right:10px; }
-  a { color:var(--accent); }
-  footer { color:var(--muted); font-size:13px; margin-top:32px; }
+  :root {
+    --bg: #0b0908; --bg2: #120f0d; --panel: #16120f; --panel2: #1c1713;
+    --line: #3b3024; --line2: #5a4630;
+    --gold: #c8a464; --gold-hi: #e9cf8f; --gold-dim: #8a6f43;
+    --text: #d8cfc2; --muted: #9a8f80; --dim: #6f665b;
+    --gem: #1ba29b; --unique: #af6025; --rare: #ffff77; --magic: #8888ff; --normal: #c8c8c8;
+    --blood: #a3242a; --mist: #8f7bd8;
+    --serif: "Crimson Pro", Georgia, serif; --display: "Cinzel", "Trajan Pro", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; color: var(--text); font: 18px/1.55 var(--serif);
+    background:
+      radial-gradient(1200px 600px at 50% -10%, rgba(143,123,216,.10), transparent 60%),
+      radial-gradient(900px 500px at 100% 40%, rgba(163,36,42,.07), transparent 60%),
+      linear-gradient(180deg, #0d0b0a, var(--bg) 40%, #080706);
+    background-attachment: fixed;
+  }
+  a { color: var(--gold-hi); text-decoration: none; border-bottom: 1px solid rgba(233,207,143,.3); }
+  a:hover { color: #fff3cf; border-color: var(--gold-hi); }
+  code { font: 14px/1.4 ui-monospace, Consolas, monospace; background: #0f0c0a; border: 1px solid var(--line); padding: 1px 5px; color: #cdbb95; }
+  b, strong { color: #efe6d6; font-weight: 600; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+  /* nav */
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(9,7,6,.88); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; gap: 20px; align-items: center; height: 52px; overflow-x: auto; white-space: nowrap; }
+  nav .brand { font: 700 15px var(--display); color: var(--gold); letter-spacing: .08em; border: 0; margin-right: auto; display: flex; gap: 8px; align-items: center; }
+  nav .brand img { width: 26px; height: 26px; border: 1px solid var(--line2); }
+  nav a.l { font: 500 13px var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); border: 0; }
+  nav a.l:hover { color: var(--gold-hi); }
+
+  /* hero */
+  header.hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+  .hero-art { position: absolute; inset: 0; background: url(img/ritualist.webp) center 30% / cover no-repeat; opacity: .38; filter: saturate(1.1); mask-image: radial-gradient(70% 90% at 70% 40%, #000 30%, transparent 75%); }
+  .hero .wrap { position: relative; padding: 90px 20px 70px; }
+  .kicker { font: 500 13px var(--display); letter-spacing: .28em; text-transform: uppercase; color: var(--mist); }
+  h1 { font: 900 clamp(38px, 6vw, 68px)/1.05 var(--display); margin: 14px 0 10px; letter-spacing: .02em;
+       background: linear-gradient(180deg, #fff1c9 0%, var(--gold) 55%, #7d5d2d 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+       text-shadow: 0 0 40px rgba(200,164,100,.12); }
+  .flavour { font-style: italic; color: #b9a3e6; font-size: 20px; max-width: 560px; margin: 0 0 26px; }
+  .lede { max-width: 640px; color: var(--text); margin: 0 0 28px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip { border: 1px solid var(--line2); background: rgba(22,18,15,.8); padding: 8px 14px; min-width: 120px; }
+  .chip b { display: block; font: 700 22px var(--display); color: var(--gold-hi); }
+  .chip span { font-size: 14px; color: var(--muted); }
+  .warn { margin-top: 26px; max-width: 700px; font-size: 15px; color: var(--muted); border-left: 2px solid var(--blood); padding: 4px 12px; background: rgba(163,36,42,.08); }
+
+  /* sections */
+  section { padding: 64px 0 8px; }
+  .sec-head { text-align: center; margin-bottom: 30px; }
+  h2 { font: 700 30px/1.2 var(--display); color: var(--gold); margin: 0; letter-spacing: .05em; }
+  .orn { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 10px auto 0; color: var(--gold-dim); }
+  .orn::before, .orn::after { content: ""; height: 1px; width: min(180px, 25vw); background: linear-gradient(90deg, transparent, var(--gold-dim)); }
+  .orn::after { transform: scaleX(-1); }
+  .orn i { width: 8px; height: 8px; transform: rotate(45deg); border: 1px solid var(--gold); display: block; }
+  .sec-sub { color: var(--muted); max-width: 720px; margin: 14px auto 0; font-size: 17px; }
+  h3 { font: 700 18px var(--display); color: var(--gold-hi); letter-spacing: .05em; margin: 28px 0 10px; }
+
+  .frame { background: linear-gradient(180deg, var(--panel2), var(--panel)); border: 1px solid var(--line); box-shadow: inset 0 0 0 1px rgba(0,0,0,.6), 0 10px 30px rgba(0,0,0,.35); position: relative; padding: 22px 24px; }
+  .frame::before, .frame::after { content: ""; position: absolute; width: 14px; height: 14px; border: 1px solid var(--gold-dim); }
+  .frame::before { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
+  .frame::after { bottom: -1px; right: -1px; border-left: 0; border-top: 0; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; align-items: start; }
+
+  /* PoE tooltips */
+  .tt { background: rgba(5,4,4,.95); border: 1px solid #4a3c2a; box-shadow: 0 12px 34px rgba(0,0,0,.6); max-width: 460px; margin: 0 auto; text-align: center; font-size: 16px; }
+  .tt-head { position: relative; padding: 10px 46px; font: 700 19px/1.2 var(--display); letter-spacing: .03em; border-bottom: 1px solid currentColor; }
+  .tt-head small { display: block; font: 500 15px var(--display); opacity: .95; margin-top: 2px; }
+  .tt.gem .tt-head { color: var(--gem); background: linear-gradient(180deg, rgba(27,162,155,.22), rgba(27,162,155,.04)); }
+  .tt.unique .tt-head { color: var(--unique); background: linear-gradient(180deg, rgba(175,96,37,.25), rgba(175,96,37,.05)); }
+  .tt.rare .tt-head { color: var(--rare); background: linear-gradient(180deg, rgba(255,255,119,.14), rgba(255,255,119,.02)); }
+  .tt.notable .tt-head { color: var(--gold-hi); background: linear-gradient(180deg, rgba(200,164,100,.22), rgba(200,164,100,.04)); }
+  .tt-body { padding: 10px 16px 14px; }
+  .tt-body p { margin: 3px 0; line-height: 1.35; }
+  .tt .sep { height: 1px; margin: 9px auto; width: 80%; background: linear-gradient(90deg, transparent, currentColor, transparent); opacity: .5; }
+  .tt.gem .sep { color: var(--gem); } .tt.unique .sep { color: var(--unique); } .tt.rare .sep { color: var(--rare); } .tt.notable .sep { color: var(--gold); }
+  .prop { color: var(--muted); } .prop b { color: #fff; font-weight: 600; }
+  .tags { color: var(--muted); font-size: 15px; }
+  .mod { color: var(--magic); }
+  .desc { color: #e1d9cc; font-size: 15.5px; }
+  .flav { color: var(--unique); font-style: italic; }
+  .qual { color: var(--magic); font-size: 15px; }
+  .hint { color: var(--dim); font-size: 14px; }
+  .icon { display: block; margin: 0 auto 10px; border: 1px solid #3a2f22; box-shadow: 0 0 18px rgba(143,123,216,.25); }
+  .notable-icon { border-radius: 50%; border: 3px solid #a98a4f; box-shadow: 0 0 0 2px #2b2218, 0 0 24px rgba(200,164,100,.35); }
+  .item-art { display: block; margin: 6px auto 8px; max-height: 150px; filter: drop-shadow(0 6px 14px rgba(0,0,0,.7)); }
+
+  /* quest steps */
+  ol.quest { list-style: none; counter-reset: q; padding: 0; margin: 0; display: grid; gap: 16px; }
+  ol.quest li { counter-increment: q; display: grid; grid-template-columns: 64px 1fr; gap: 16px; align-items: center; }
+  ol.quest li::before { content: counter(q, upper-roman); font: 700 22px var(--display); color: var(--gold); width: 56px; height: 56px; display: grid; place-items: center; border: 1px solid var(--line2); transform: rotate(45deg); background: var(--panel2); }
+  ol.quest li > div { border-bottom: 1px solid var(--line); padding-bottom: 14px; }
+  ol.quest .t { font: 700 17px var(--display); color: var(--gold-hi); letter-spacing: .04em; }
+  .msg { display: inline-block; margin-top: 4px; color: #e8e0ff; font-style: italic; text-shadow: 0 0 12px rgba(143,123,216,.7); }
+
+  /* tables */
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 16.5px; }
+  th { font: 500 13px var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--gold); text-align: left; padding: 10px; border-bottom: 1px solid var(--line2); background: rgba(200,164,100,.05); position: sticky; top: 0; }
+  td { padding: 8px 10px; border-bottom: 1px solid rgba(59,48,36,.7); vertical-align: top; }
+  tr:hover td { background: rgba(200,164,100,.04); }
+  tr.sel td { background: rgba(200,164,100,.13); color: #fff; }
+  .scroll { max-height: 460px; overflow: auto; border: 1px solid var(--line); }
+  .num { color: var(--magic); }
+
+  /* calculator */
+  .controls { display: flex; flex-wrap: wrap; gap: 22px; align-items: center; margin-bottom: 18px; }
+  .controls label { display: flex; gap: 10px; align-items: center; font: 500 14px var(--display); letter-spacing: .06em; color: var(--muted); text-transform: uppercase; }
+  input[type=number] { width: 78px; background: #0e0b09; color: var(--gold-hi); border: 1px solid var(--line2); padding: 5px 8px; font: 600 17px var(--serif); }
+  input[type=range] { width: 230px; accent-color: var(--gold); }
+  #lvlOut { font: 700 22px var(--display); color: var(--gem); min-width: 2ch; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 10px; }
+  .stat { border: 1px solid var(--line); background: #0f0c0a; padding: 10px 12px; text-align: center; }
+  .stat b { display: block; font: 700 24px var(--display); color: var(--gold-hi); }
+  .stat span { font-size: 14px; color: var(--muted); }
+  .stat.bad b { color: #e0605f; }
+
+  /* asc svg */
+  .asc svg { width: 100%; height: auto; display: block; }
+  .asc text { font-family: var(--display); }
+
+  /* build */
+  .pill-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 4px; }
+  .pill { border: 1px solid var(--line2); padding: 3px 10px; font-size: 15px; background: #120e0b; color: #e7dcc8; }
+  .pill.cdr { border-color: #3c6f6c; color: #9fe1dc; } .pill.def { border-color: #6a3a2c; color: #f0b9a5; } .pill.dmg { border-color: #6d5a2a; color: #f2db9c; }
+  ul.clean { padding-left: 18px; margin: 8px 0; } ul.clean li { margin: 6px 0; }
+  .gear-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+  .gear-grid .tt { max-width: none; }
+  .slot { font: 500 12px var(--display); letter-spacing: .2em; color: var(--dim); text-transform: uppercase; margin-bottom: 6px; text-align: center; }
+
+  /* formula */
+  .formula { text-align: center; font: 600 18px var(--serif); color: #efe6d6; padding: 14px; border: 1px dashed var(--line2); background: #0e0b09; margin: 14px 0; }
+  .formula i { color: var(--gem); font-style: normal; }
+
+  /* pob */
+  textarea { width: 100%; background: #0b0908; color: #cdbb95; border: 1px solid var(--line2); padding: 10px; font: 12px/1.45 ui-monospace, Consolas, monospace; word-break: break-all; resize: vertical; }
+  .btn { display: inline-block; font: 700 14px var(--display); letter-spacing: .12em; text-transform: uppercase; color: #1a120a; background: linear-gradient(180deg, #f1d895, #b8904c); border: 1px solid #6e5428; padding: 10px 18px; cursor: pointer; box-shadow: 0 0 0 1px #000, 0 6px 16px rgba(0,0,0,.5); }
+  .btn:hover { filter: brightness(1.08); }
+  .btn.ghost { background: transparent; color: var(--gold-hi); border-color: var(--line2); }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 14px 0; }
+  .ok { color: var(--gem); font: 600 15px var(--display); }
+
+  footer { margin-top: 70px; border-top: 1px solid var(--line); padding: 30px 0 50px; color: var(--dim); font-size: 14.5px; }
+  footer code { font-size: 12px; }
+
+  @media (max-width: 640px) {
+    body { font-size: 17px; }
+    .hero .wrap { padding: 60px 20px 50px; }
+    ol.quest li { grid-template-columns: 44px 1fr; }
+    ol.quest li::before { width: 38px; height: 38px; font-size: 16px; }
+    .frame { padding: 16px; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <h1>Queen's Procession</h1>
-  <p class="sub">Ritualist hidden notable <b>Devotion to the King</b>, datamined from the PoE2 client (<code>Content.ggpk</code>)</p>
 
-  <div class="note">
-    These values come straight from the client files and haven't been tested in game.
-    The skill's base damage against enemies isn't in the client data: no weapon or added-damage stat appears at any level,
-    so the "Attack damage" multiplier below can't be turned into actual numbers.
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="img/queens_procession.webp" alt="">Devotion to the King</a>
+    <a class="l" href="#skill">Skill</a>
+    <a class="l" href="#unlock">Unlock</a>
+    <a class="l" href="#path">Path</a>
+    <a class="l" href="#calc">Calculator</a>
+    <a class="l" href="#levels">Levels</a>
+    <a class="l" href="#build">Build</a>
+    <a class="l" href="#gear">Gear</a>
+    <a class="l" href="#damage">Damage</a>
+    <a class="l" href="#pob">PoB</a>
   </div>
+</nav>
 
-  <p><i>"While active, Sprinting turns you into a locust swarm which deals Physical Attack damage, which is not based on your Weapon's damage,
-  in an area around you. You take damage and gain Heavy Stun buildup if this Hits any targets, but damage you take from other sources
-  while sprinting will not apply Heavy Stun or interrupt your sprinting."</i></p>
-
-  <h2>Unlock path</h2>
-  <ol>
-    <li>Allocate <b>As the Whispers Demand</b>. It grants <b>Ritual Sacrifice</b>.</li>
-    <li>Get a <b>Queen's Ritual</b> ("The Queen in the Mists guards this Ritual", area level 65+). The Atlas notable <b>Mysterious Rites</b> gives Rituals an 8% chance to be the Queen's Ritual, and the five <b>Traveller's Woe</b> notables each add +20% Queen's Ritual chance.</li>
-    <li>Kill the <b>Queen in the Mists</b> (a Lythara variant) and use Ritual Sacrifice on her corpse.</li>
-    <li>The game shows <i>"You have proven your Devotion to the King"</i> and sets the flag <code>AscendancyHuntress3HiddenNotableUnlocked</code>, which unlocks <b>Movement Speed</b> (+3%) and <b>Devotion to the King</b>.</li>
-  </ol>
-  <p class="sub">Steps 1–3 are inferred from the client data. The server sets the flag, so the exact condition can't be seen in the files.</p>
-
-  <h2>Calculator</h2>
-  <div class="panel">
-    <label>Gem level <input id="lvl" type="range" min="1" max="40" value="20"> <b id="lvlOut">20</b></label>
-    <label>Cooldown recovery % <input id="cdr" type="number" value="0" min="0" step="1"></label>
-    <label>Swarm's Advance <input id="stk" type="number" value="50" min="0" max="50" step="1"></label>
-    <div class="grid" id="cards"></div>
+<header class="hero" id="top">
+  <div class="hero-art" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="kicker">Ritualist · Hidden Ascendancy Notable · Patch 1.0</div>
+    <h1>Devotion to the King</h1>
+    <p class="flavour">"Corruption cost you your home, but taught you so much more..."</p>
+    <p class="lede">A quest-locked Ritualist notable that grants <b style="color:var(--gem)">Queen's Procession</b>. While it's active, Sprinting turns you into a locust swarm that hits everything around you, with more damage the longer you keep sprinting.</p>
+    <div class="chips">
+      <div class="chip"><b>4</b><span>Ascendancy points</span></div>
+      <div class="chip"><b>0</b><span>Spirit reserved</span></div>
+      <div class="chip"><b>3 m</b><span>Swarm radius</span></div>
+      <div class="chip"><b>0.3 s</b><span>Hit interval</span></div>
+      <div class="chip"><b>+100%</b><span>More damage at 50 stacks</span></div>
+    </div>
+    <p class="warn">Datamined from the game client. The unlock steps and the build are theorycraft and haven't been tested in game. The skill has also appeared on public databases since patch 0.5.3.</p>
   </div>
+</header>
 
-  <h2>Same at every level</h2>
-  <table>
-    <tr><th>Stat</th><th>Value</th><th>Effect</th></tr>
-    <tr><td>Swarm radius</td><td>3 m</td><td><code>active_skill_base_area_of_effect_radius</code> = 30</td></tr>
-    <tr><td>Hit interval</td><td>0.3 s</td><td>Hits all targets in area. Cooldown recovery modifiers apply to the hit frequency.</td></tr>
-    <tr><td>Swarm's Advance</td><td>+2% more dmg/stack</td><td>Gain 1 stack per hit that connects, up to 50 (+100% more)</td></tr>
-    <tr><td>Stack loss</td><td>4 s</td><td>Lose all stacks 4 s after you stop Sprinting. Stun buildup can't empty while you have stacks.</td></tr>
-    <tr><td>Self stun</td><td>100% more</td><td>Self damage applies 100% more Stun buildup to you</td></tr>
-    <tr><td>Spirit reservation</td><td>0</td><td>Per-level reservation is 0 (Herald of Ash shows 30 in the same table)</td></tr>
-    <tr><td>Quality</td><td>+0.5% per 1%</td><td>Each 1% quality gives +0.5% increased Cooldown Recovery Rate (+10% at 20% quality), from <code>GrantedEffectQualityStats</code></td></tr>
-    <tr><td>Turn rate / extra travel</td><td>300 / 5</td><td><code>locust_sprint_turn_rate</code>, <code>locust_dash_additional_travel_distance</code></td></tr>
-    <tr><td>Skill types</td><td colspan="2">Attack, NonWeaponAttack, Hit, Area, Physical, Buff, Persistent, DodgeReplacement, AffectedByCooldownRate</td></tr>
-  </table>
+<main class="wrap">
 
-  <h2>Per level</h2>
-  <div class="scroll">
-    <table id="tbl">
-      <thead><tr><th>Level</th><th>Scaling level</th><th>Attack damage</th><th>Self damage / hit</th><th>Avg self damage / s (0% CDR)</th></tr></thead>
-      <tbody></tbody>
-    </table>
-  </div>
+  <section id="skill">
+    <div class="sec-head"><h2>The Notable &amp; Its Skill</h2><div class="orn"><i></i></div></div>
+    <div class="grid2">
+      <div class="tt notable">
+        <div class="tt-head">Devotion to the King<small>Ritualist Notable</small></div>
+        <div class="tt-body">
+          <img class="icon notable-icon" src="img/devotion.webp" width="96" height="96" alt="Devotion to the King icon">
+          <p class="mod">Grants Skill: Queen's Procession</p>
+          <div class="sep"></div>
+          <p class="hint">Hidden until the quest flag <code>AscendancyHuntress3HiddenNotableUnlocked</code> is set. The Movement Speed node leading to it is hidden too.</p>
+        </div>
+      </div>
 
-  <h2>Ascendancy path cost</h2>
-  <p>Taken from <code>metadata/passiveskillgraph.psg</code>. The Ritualist start node is free, and there are 8 ascendancy points in total.</p>
-  <table>
-    <tr><th>Points</th><th>Path</th><th>Notes</th></tr>
-    <tr><td>2</td><td>Movement Speed (+3%) → <b>As the Whispers Demand</b></td><td>Grants Ritual Sacrifice, which is needed for the unlock</td></tr>
-    <tr><td>2</td><td>Movement Speed (+3%, hidden) → <b>Devotion to the King</b></td><td>Only after the unlock. <b>4 points total</b> from start to Devotion.</td></tr>
-    <tr><td>2</td><td>Physical Damage (+15%) → <b>Corrupted Lifeforce</b></td><td>Grants Blood Boil, plus 15% more damage against enemies affected by it</td></tr>
-    <tr><td>2</td><td>Reduced Mana / Spirit / Resistances (pick one) → <b>Unfurled Finger</b></td><td>Third ring slot. The alternative is Life Recovery Rate → <b>Wildwood Persistence</b>.</td></tr>
-  </table>
+      <div class="tt gem">
+        <div class="tt-head">Queen's Procession<small>Skill Gem · Buff</small></div>
+        <div class="tt-body">
+          <img class="icon" src="img/queens_procession.webp" width="88" height="88" alt="Queen's Procession icon">
+          <p class="tags">Attack, Persistent, AoE, Physical</p>
+          <p class="prop">Level: <b>1–40</b> · Reservation: <b>0 Spirit</b></p>
+          <p class="prop">Attack Damage: <b>25–207%</b> of base</p>
+          <div class="sep"></div>
+          <p class="desc">While active, Sprinting turns you into a locust swarm which deals Physical Attack damage, which is not based on your Weapon's damage, in an area around you. You take damage and gain Heavy Stun buildup if this Hits any targets, but damage you take from other sources while sprinting will not apply Heavy Stun or interrupt your sprinting.</p>
+          <div class="sep"></div>
+          <p class="mod">Swarm radius is 3 metres</p>
+          <p class="mod">Swarm Hits all targets in area every 0.3 seconds</p>
+          <p class="mod">Modifiers to Cooldown Recovery Rate apply to Hit frequency</p>
+          <p class="mod">If Swarm Hits any targets, you take 39 to 59 Physical Damage and gain 1 Swarm's Advance, to a maximum of 50 <span class="hint">(level 20)</span></p>
+          <p class="mod">Damage taken this way applies 100% more Stun buildup to you</p>
+          <p class="mod">Swarm deals 2% more Damage per Swarm's Advance</p>
+          <p class="mod">Stun Buildup cannot empty while you have Swarm's Advance. Lose all Swarm's Advance 4 seconds after you finish Sprinting</p>
+          <div class="sep"></div>
+          <p class="qual">Additional Effects From Quality:<br>(0–10)% increased Cooldown Recovery Rate</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <h2>Build plan: Locust Swarm Ritualist (theorycraft)</h2>
-  <ul>
-    <li><b>Ascendancy order:</b> 1st trial As the Whispers Demand, 2nd Corrupted Lifeforce, 3rd Unfurled Finger (or Wildwood Persistence). Keep the 4th trial's 2 points unspent until the Queen in the Mists unlock (Queen's Ritual needs area level 65+), then take Devotion to the King.</li>
-    <li><b>Gameplay:</b> sprint through packs with Queen's Procession. Each 0.3 s hit adds a stack, up to 50 for +100% more damage, and Blood Boil pops on kills. Stacks drop 4 s after you stop sprinting. Keep a physical spear attack for bosses (Rapid Assault, Blood Hunt or Rake) and Disengage for mobility.</li>
-    <li><b>Passive tree core</b> (10 notables in about 63 points from the Huntress/Ranger start; a greedy shortest-path estimate):
-      Volatile Catalyst, Feel no Pain, Hard to Kill, Relentless, Titan's Determination, Polished Iron, Multitasking, Spray and Pray, Battle Dance, Authority.
-      That's 32% cooldown recovery, for a 0.227 s hit interval (about 4.4 hits/s and 50 stacks in about 11 s), plus attack damage while moving, stun threshold, armour and life regen.</li>
-    <li><b>Optional extras:</b> Taut Flesh and Endured Suffering recoup the self damage. Careful Planning, Temporal Mastery and Limitless Pursuit add more cooldown recovery, but each is far away (17+ points).</li>
-    <li><b>Defence target:</b> at gem level 20 with 32% cooldown recovery, the swarm deals about 216 physical damage per second to you while it's hitting. Aim for armour, life regen and stun threshold that comfortably cover that.</li>
-    <li><b>Gear:</b> Unfurled Finger gives three rings for physical, attack or area damage and life. It isn't confirmed that flat "adds damage to attacks" applies to a non-weapon attack, so test it before relying on it.</li>
-    <li><b>Spirit:</b> Queen's Procession reserves 0. With Unfurled Finger, take <i>Reduced Spirit</i> if you run few Spirit skills. If you run Herald of Blood or other Spirit skills, take <i>Reduced Mana</i>.</li>
-  </ul>
+  <section id="unlock">
+    <div class="sec-head"><h2>Unlocking the Notable</h2><div class="orn"><i></i></div>
+      <p class="sec-sub">The game server sets the flag, so the exact condition can't be read from the files. Steps I–III are pieced together from client data.</p></div>
+    <div class="frame">
+      <ol class="quest">
+        <li><div><div class="t">Heed the Whispers</div>Allocate <b>As the Whispers Demand</b>. It grants <b>Ritual Sacrifice</b>, the skill the unlock depends on.</div></li>
+        <li><div><div class="t">Find the Queen's Ritual</div>A Ritual that reads <i>"The Queen in the Mists guards this Ritual"</i>, in an area of level 65 or higher. The Atlas notable <b>Mysterious Rites</b> gives Rituals an 8% chance to be the Queen's Ritual, and each of the five <b>Traveller's Woe</b> notables adds +20% Queen's Ritual chance.</div></li>
+        <li><div><div class="t">Slay the Queen in the Mists</div>She's a Ritual variant of Lythara, the Wayward Spear. Kill her, then use <b>Ritual Sacrifice</b> on her corpse. Her monster file marks her as a sacrifice target (<code>queens_sacrifice = true</code>).</div></li>
+        <li><div><div class="t">Prove Your Devotion</div>The game shows <span class="msg">"You have proven your Devotion to the King"</span><br>and the hidden <b>Movement Speed</b> node and <b>Devotion to the King</b> become available.</div></li>
+      </ol>
+    </div>
+  </section>
 
-  <h2>Gear recommendations (theorycraft)</h2>
-  <table>
-    <tr><th>Slot</th><th>Pick</th><th>Why</th></tr>
-    <tr><td>Body</td><td><b>Edyrn's Tusks</b> (Iron Cuirass, unique)</td><td>"Cannot be Heavy Stunned while Sprinting", plus 120–160% increased Armour. It likely removes the skill's biggest risk, the self-stun, so stun-threshold nodes can become damage nodes. [INFERENCE: not tested against the swarm's self-hits.]</td></tr>
-    <tr><td>Body (alt)</td><td>Rare <b>Lamellar Mail</b></td><td>Str/Dex base with a 15% Cooldown Recovery Rate implicit (game data)</td></tr>
-    <tr><td>Body (alt)</td><td><b>Wandering Reliquary</b> (Steel Plate, unique)</td><td>50% of Physical Damage prevented Recouped as Life, which works against the swarm's own physical hits</td></tr>
-    <tr><td>Weapon</td><td>Rare physical Spear</td><td>The swarm ignores weapon damage. The spear is for Rapid Assault and Blood Hunt on bosses.</td></tr>
-    <tr><td>Off-hand</td><td><b>Crest of Ardura</b> (unique shield)</td><td>30–50% increased Cooldown Recovery Rate, the biggest single source of extra swarm hits</td></tr>
-    <tr><td>Boots</td><td>Rare: movement speed, life, resistances (or <b>Ab Aeterno</b>)</td><td>Ab Aeterno: 15–30% movement speed, Unaffected by Slows while Sprinting. Cooldown-recovery runes for boots: Farrul's Rune of the Chase / Uhtred's Sidereus (10%).</td></tr>
-    <tr><td>Helmet</td><td>Rare: life, armour, resistances</td><td>Quipolatl's Soul Core of Flow gives 8% Cooldown Recovery Rate</td></tr>
-    <tr><td>Rings ×3</td><td>Rares (Unfurled Finger)</td><td>Resistances, life, attributes, accuracy (Spray and Pray costs 20% accuracy while moving). Flat added attack damage is unconfirmed on a non-weapon attack.</td></tr>
-    <tr><td>Amulet</td><td>Rare: life and + skill levels if available</td><td>Levels 21–40 need bonuses to gem level. It's unconfirmed whether an ascendancy-granted skill benefits.</td></tr>
-    <tr><td>Gear suffixes</td><td>Cooldown Recovery Rate</td><td>The game data has a <code>CooldownRecovery</code> suffix family with 8 tiers (5–8% up to 33–36%), plus "of Chronomancy" (12–30%). Which slots can roll them couldn't be read from the files, so check trade. The PoB build puts it on gloves.</td></tr>
-  </table>
+  <section id="path">
+    <div class="sec-head"><h2>Ascendancy Path</h2><div class="orn"><i></i></div>
+      <p class="sec-sub">From <code>passiveskillgraph.psg</code>. The Ritualist start node is free. There's no other route to the hidden nodes.</p></div>
+    <div class="frame asc">
+      <svg viewBox="0 0 960 230" role="img" aria-label="Ritualist start, Movement Speed, As the Whispers Demand, hidden Movement Speed, Devotion to the King">
+        <defs>
+          <clipPath id="c1"><circle r="34"/></clipPath>
+          <clipPath id="c2"><circle r="22"/></clipPath>
+          <linearGradient id="ln" x1="0" x2="1"><stop offset="0" stop-color="#8a6f43"/><stop offset="1" stop-color="#e9cf8f"/></linearGradient>
+        </defs>
+        <path d="M80 110 H860" stroke="url(#ln)" stroke-width="4"/>
+        <path d="M670 110 H860" stroke="#0b0908" stroke-width="6"/>
+        <path d="M670 110 H860" stroke="#8f7bd8" stroke-width="4" stroke-dasharray="8 6"/>
+        <g transform="translate(80,110)"><circle r="30" fill="#1c1713" stroke="#c8a464" stroke-width="3"/><text y="5" text-anchor="middle" fill="#c8a464" font-size="12">START</text></g>
+        <g transform="translate(270,110)"><circle r="25" fill="#0b0908" stroke="#a98a4f" stroke-width="3"/><g clip-path="url(#c2)"><image href="img/small.webp" x="-22" y="-22" width="44" height="44"/></g></g>
+        <g transform="translate(480,110)"><circle r="38" fill="#0b0908" stroke="#e9cf8f" stroke-width="4"/><g clip-path="url(#c1)"><image href="img/whispers.webp" x="-34" y="-34" width="68" height="68"/></g></g>
+        <g transform="translate(670,110)"><circle r="25" fill="#0b0908" stroke="#8f7bd8" stroke-width="3"/><g clip-path="url(#c2)"><image href="img/small.webp" x="-22" y="-22" width="44" height="44"/></g></g>
+        <g transform="translate(860,110)"><circle r="38" fill="#0b0908" stroke="#8f7bd8" stroke-width="4"/><g clip-path="url(#c1)"><image href="img/devotion.webp" x="-34" y="-34" width="68" height="68"/></g></g>
+        <g fill="#d8cfc2" font-size="14" text-anchor="middle">
+          <text x="80" y="168">Ritualist</text>
+          <text x="270" y="168">Movement Speed</text><text x="270" y="186" fill="#8888ff" font-size="12">+3% · 1 pt</text>
+          <text x="480" y="176">As the Whispers Demand</text><text x="480" y="194" fill="#8888ff" font-size="12">Ritual Sacrifice · 1 pt</text>
+          <text x="670" y="168" fill="#b9a3e6">Movement Speed</text><text x="670" y="186" fill="#b9a3e6" font-size="12">hidden · 1 pt</text>
+          <text x="860" y="176" fill="#e8e0ff">Devotion to the King</text><text x="860" y="194" fill="#b9a3e6" font-size="12">hidden · 1 pt</text>
+        </g>
+        <text x="480" y="40" text-anchor="middle" fill="#c8a464" font-size="16" letter-spacing="3">4 POINTS · 4 OF 8 REMAINING</text>
+      </svg>
+    </div>
+    <h3>Full 8-point plan</h3>
+    <div class="scroll" style="max-height:none">
+      <table>
+        <tr><th>Trial</th><th>Points</th><th>Path</th><th>Why</th></tr>
+        <tr><td>1st</td><td>2</td><td>Movement Speed → <b>As the Whispers Demand</b></td><td>Ritual Sacrifice, needed for the unlock</td></tr>
+        <tr><td>2nd</td><td>2</td><td>Physical Damage (+15%) → <b>Corrupted Lifeforce</b></td><td>Grants Blood Boil, plus 15% more damage against enemies affected by it</td></tr>
+        <tr><td>3rd</td><td>2</td><td>Reduced Mana / Spirit / Resistances → <b>Unfurled Finger</b></td><td>Third ring slot (or Life Recovery Rate → <b>Wildwood Persistence</b>)</td></tr>
+        <tr><td>4th</td><td>2</td><td>Movement Speed (hidden) → <b>Devotion to the King</b></td><td>Keep these points unspent until you've done the unlock</td></tr>
+      </table>
+    </div>
+  </section>
 
-  <h2>DPS</h2>
-  <p>The 1.0 client has no base damage for the swarm. Patch 1.0 removed the "base Physical Damage" line it had in 0.5.x (6–9 to 171–256), so the real number can't be computed. What the data does give is everything around the base value <i>B</i>:</p>
-  <p><code>DPS per enemy = B × Attack% × (1 + increased) × (1 + 0.02 × stacks) × other more × (1 + CDR) / 0.3</code></p>
-  <table>
-    <tr><th>Gem 20, 50 stacks</th><th>Multiplier on B per second</th></tr>
-    <tr><td>No CDR, no increased damage</td><td>0.78 × 2.0 / 0.3 = <b>5.2 × B</b></td></tr>
-    <tr><td>+ Corrupted Lifeforce (15% more)</td><td><b>6.0 × B</b></td></tr>
-    <tr><td>+ 42% CDR (tree 32% + 20% quality 10%)</td><td><b>8.5 × B</b></td></tr>
-    <tr><td>+ Crest of Ardura (40%) + Lamellar Mail (15%) = 97% CDR</td><td><b>11.8 × B</b></td></tr>
-  </table>
-  <p><b>Where the base damage went:</b> I checked every source I could reach, and none of them has the 1.0 base damage.</p>
-  <ul>
-    <li><b>The game files:</b> the skill's only per-level values are the attack-damage multiplier and the 0.8×/1.2× self-damage stats. No other stat set references locust or swarm stats.</li>
-    <li><b>Database sites:</b> poe2db.tw and poe2k.com (patch 1.0) list no base damage either, and poe2k's patch history shows the line was removed in 1.0.</li>
-    <li><b>Path of Building:</b> it has no data for the skill, on either the master or dev branch.</li>
-    <li><b>Measuring it in game:</b> the skill has <code>base_skill_show_average_damage_instead_of_dps</code>, so its in-game tooltip shows an average hit. Read that tooltip with no damage modifiers, divide by the Attack Damage %, and you get <i>B</i>.</li>
-  </ul>
-  <p>The swarm hits every enemy in a 3 m radius, so total DPS scales with pack size. For scale only: if <i>B</i> were still 0.5.x's level-20 base (213.5 average), the 8.5 × B line would be about 1,800 DPS per enemy before increased damage. That's speculative, because 1.0 also cut the multiplier from 181% to 78%.</p>
+  <section id="calc">
+    <div class="sec-head"><h2>Swarm Calculator</h2><div class="orn"><i></i></div>
+      <p class="sec-sub">Quality: each 1% gives +0.5% increased Cooldown Recovery Rate. Add it to the cooldown recovery field (20% quality = +10).</p></div>
+    <div class="frame">
+      <div class="controls">
+        <label>Gem level <input id="lvl" type="range" min="1" max="40" value="20"> <span id="lvlOut">20</span></label>
+        <label>Cooldown recovery % <input id="cdr" type="number" value="0" min="0" step="1"></label>
+        <label>Swarm's Advance <input id="stk" type="number" value="50" min="0" max="50" step="1"></label>
+      </div>
+      <div class="cards" id="cards"></div>
+    </div>
+  </section>
 
-  <h2>Scaling notes</h2>
-  <ul>
-    <li><b>Scaling:</b> it's a non-weapon Physical Area Attack, so weapon damage doesn't matter. Look for increased attack, physical and area damage, area of effect, and attack damage while moving: <i>Battle Dance</i> (+35%), <i>Spray and Pray</i> (+50%, but −20% accuracy while moving).</li>
-    <li><b>Cooldown recovery = more hits:</b> <i>Temporal Mastery</i> 16%, <i>Careful Planning</i> 15%, <i>Limitless Pursuit</i> 14% (+4% MS), <i>Multitasking</i> 12%, <i>Authority</i> 10% (+15% attack AoE), <i>Volatile Catalyst</i> 10%. These also fill stacks faster and raise the self damage per second.</li>
-    <li><b>Surviving the self damage:</b> it's Physical, so armour helps. <i>Taut Flesh</i> (20% of physical damage taken recouped as life) and <i>Endured Suffering</i> (12%, +20% physical damage) turn it into healing. Life regeneration helps too: <i>Titan's Determination</i> gives +20% regen while moving and +25% stun threshold.</li>
-    <li><b>Stun is the real risk:</b> buildup can't decay while you have stacks, and a Heavy Stun ends the sprint. Stack stun threshold: <i>Polished Iron</i> (30% of base armour to stun threshold, 22 pts), <i>Feel no Pain</i> +20% (11 pts), <i>Titan's Determination</i> +25% (21 pts), <i>Titanic</i> +30% (28 pts), <i>Resolution</i> +25% (29 pts). Point counts are each notable's own shortest path from the Huntress start.</li>
-    <li><b>Ritualist synergy:</b> <i>Wildwood Persistence</i> (life recovery per missing life, immune to Corrupted Blood), <i>Unfurled Finger</i> (a third ring for more attack/phys/AoE), <i>Mystic Attunement</i> (+25% jewellery effect, 2 points past Unfurled Finger).</li>
-    <li><b>Role:</b> since enemy-facing base damage is unknown, test it first as sprint-clear or utility before planning a whole build around it.</li>
-  </ul>
+  <section id="levels">
+    <div class="sec-head"><h2>Gem Levels</h2><div class="orn"><i></i></div>
+      <p class="sec-sub">Attack damage = 100% + <code>BaseMultiplier</code>/100. Self damage is the stored 0.8× / 1.2× values. Levels 21–40 need bonuses to gem level.</p></div>
+    <div class="scroll">
+      <table id="tbl">
+        <thead><tr><th>Level</th><th>Scaling level</th><th>Attack damage</th><th>Self damage / hit</th><th>Avg self damage / s</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
 
-  <h2>Path of Building (PoE2)</h2>
-  <p>Tree version 0_5. PoB doesn't simulate Queen's Procession, so its DPS shows Rapid Assault only. Rare items are example targets.</p>
-  <p>
-    <button id="copyPob" type="button">Copy import code</button>
-    <a href="pob/locust_swarm_ritualist_pob.txt" download>Download code (.txt)</a> ·
-    <a href="pob/locust_swarm_ritualist.xml" download>Download build file (.xml)</a>
-    <span id="copyMsg" class="sub"></span>
-  </p>
-  <textarea id="pobCode" readonly rows="4"></textarea>
+  <section id="build">
+    <div class="sec-head"><h2>Locust Swarm Ritualist</h2><div class="orn"><i></i></div>
+      <p class="sec-sub">Theorycraft build. Sprint through packs as the swarm, and use a physical spear skill for bosses.</p></div>
+    <div class="grid2">
+      <div class="frame">
+        <h3 style="margin-top:0">How it plays</h3>
+        <ul class="clean">
+          <li>Sprint through packs. Each swarm hit adds a stack of Swarm's Advance, up to 50 for +100% more damage.</li>
+          <li>Blood Boil (from Corrupted Lifeforce) pops on kills, and enemies affected by it take 15% more damage.</li>
+          <li>Stacks drop 4 s after you stop sprinting.</li>
+          <li>For bosses, Rapid Assault (with Bleed III) inflicts bleeding, then Blood Hunt consumes it. Disengage is for mobility.</li>
+          <li>Queen's Procession reserves no Spirit. With Unfurled Finger, take <i>Reduced Spirit</i> if you run few Spirit skills, otherwise <i>Reduced Mana</i>.</li>
+        </ul>
+        <h3>The danger</h3>
+        <p>Every swarm hit damages <b>you</b> and adds Heavy Stun buildup that can't decay while you have stacks. A Heavy Stun ends your sprint.</p>
+        <ul class="clean">
+          <li>With the PoB gear (117% cooldown recovery), the swarm hits you for about <b>355 physical damage per second</b> at gem level 20.</li>
+          <li><b>Edyrn's Tusks</b> says "Cannot be Heavy Stunned while Sprinting", which should neutralise the stun. That's an inference; I haven't tested it against the swarm's own hits.</li>
+        </ul>
+      </div>
+      <div class="frame">
+        <h3 style="margin-top:0">Passive tree · 112 / 113 points</h3>
+        <p class="hint">Huntress start, PoB tree 0_5 (level 90). Battle Dance exists in the live tree but not in PoB's, so it's replaced here.</p>
+        <p><b>Cooldown recovery</b> (32% total; more hits)</p>
+        <div class="pill-list"><span class="pill cdr">Volatile Catalyst</span><span class="pill cdr">Multitasking</span><span class="pill cdr">Authority</span></div>
+        <p><b>Damage</b></p>
+        <div class="pill-list"><span class="pill dmg">Spray and Pray</span><span class="pill dmg">Frantic Fighter</span><span class="pill dmg">Prolonged Assault</span><span class="pill dmg">Cruel Methods</span><span class="pill dmg">Devastation</span><span class="pill dmg">Crushing Judgement</span><span class="pill dmg">Reverberating Impact</span><span class="pill dmg">Brutal</span><span class="pill dmg">Remorseless</span></div>
+        <p><b>Defence &amp; sustain</b></p>
+        <div class="pill-list"><span class="pill def">Polished Iron</span><span class="pill def">Feel no Pain</span><span class="pill def">Titan's Determination</span><span class="pill def">Favourable Odds</span><span class="pill def">Sturdy Metal</span><span class="pill def">Taut Flesh</span><span class="pill def">Endured Suffering</span><span class="pill def">Hard to Kill</span><span class="pill def">Relentless</span><span class="pill def">In the Thick of It</span><span class="pill def">Battle-hardened</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gear">
+    <div class="sec-head"><h2>Gear</h2><div class="orn"><i></i></div>
+      <p class="sec-sub">The uniques have real stats; the rares are example targets. This is the gear used in the PoB code.</p></div>
+    <div class="gear-grid">
+      <div><div class="slot">Body Armour</div>
+        <div class="tt unique"><div class="tt-head">Edyrn's Tusks<small>Iron Cuirass</small></div><div class="tt-body">
+          <img class="item-art" src="img/edyrns_tusks.webp" alt="Edyrn's Tusks" width="100" height="149">
+          <p class="mod">(120–160)% increased Armour</p><p class="mod">Cannot be Heavy Stunned while Sprinting</p><p class="mod">Possessed by Spirit Of The Boar</p><p class="mod">(15–20) to (25–30) Physical Thorns damage</p>
+          <div class="sep"></div><p class="hint">This build's core piece: it should stop the swarm's self-stun.</p></div></div></div>
+      <div><div class="slot">Off-hand</div>
+        <div class="tt unique"><div class="tt-head">Crest of Ardura<small>Jingling Crest Shield</small></div><div class="tt-body">
+          <img class="item-art" src="img/crest_of_ardura.webp" alt="Crest of Ardura" width="100" height="149">
+          <p class="mod">(60–100)% increased Armour and Energy Shield</p><p class="mod">+(10–20) to Intelligence</p><p class="mod">(30–50)% increased Mana Regeneration Rate</p><p class="mod">(30–50)% increased Cooldown Recovery Rate</p>
+          <div class="sep"></div><p class="hint">The biggest single source of extra swarm hits.</p></div></div></div>
+      <div><div class="slot">Weapon</div>
+        <div class="tt rare"><div class="tt-head">Swarm Lance<small>Grand Spear</small></div><div class="tt-body">
+          <p class="mod">170% increased Physical Damage</p><p class="mod">Adds 28 to 48 Physical Damage</p><p class="mod">+3 to Level of all Melee Skills</p><p class="mod">18% increased Attack Speed</p><p class="mod">+280 to Accuracy Rating</p><p class="mod">Leeches 8% of Physical Damage as Life</p>
+          <div class="sep"></div><p class="hint">For bosses only. The swarm ignores your weapon.</p></div></div></div>
+      <div><div class="slot">Gloves</div>
+        <div class="tt rare"><div class="tt-head">Hive Grip<small>War Wraps</small></div><div class="tt-body">
+          <p class="mod">+100 to maximum Life</p><p class="mod">25% increased Cooldown Recovery Rate</p><p class="mod">Adds 9 to 16 Physical Damage to Attacks</p><p class="mod">+250 to Accuracy Rating</p><p class="mod">+35% to Lightning Resistance</p>
+          <div class="sep"></div><p class="hint">The game data has a cooldown recovery suffix (5–8% up to 33–36%), but which slots can roll it is unverified, so check trade.</p></div></div></div>
+      <div><div class="slot">Helmet</div>
+        <div class="tt rare"><div class="tt-head">Locust Crown<small>Champion Helm</small></div><div class="tt-body">
+          <p class="mod">+120 to maximum Life</p><p class="mod">90% increased Armour and Evasion</p><p class="mod">+35% to Fire Resistance</p><p class="mod">+35% to Cold Resistance</p><p class="mod">+150 to Stun Threshold</p>
+          <div class="sep"></div><p class="hint">Quipolatl's Soul Core of Flow: 8% cooldown recovery.</p></div></div></div>
+      <div><div class="slot">Boots</div>
+        <div class="tt rare"><div class="tt-head">Mist Stride<small>Covered Sabatons</small></div><div class="tt-body">
+          <p class="mod">30% increased Movement Speed</p><p class="mod">+110 to maximum Life</p><p class="mod">+35% to Cold Resistance</p><p class="mod">+30% to Chaos Resistance</p><p class="mod">+30 to Strength</p>
+          <div class="sep"></div><p class="hint">Alternative: Ab Aeterno (Unaffected by Slows while Sprinting).</p></div></div></div>
+      <div><div class="slot">Rings ×3 · Unfurled Finger</div>
+        <div class="tt rare"><div class="tt-head">Blood Coil / Loop / Band<small>Ruby · Sapphire · Topaz Ring</small></div><div class="tt-body">
+          <p class="mod">+90 to maximum Life</p><p class="mod">Adds 8 to 15 Physical Damage to Attacks</p><p class="mod">Resistances, attributes, accuracy</p>
+          <div class="sep"></div><p class="hint">Whether flat added attack damage applies to a non-weapon attack is unconfirmed.</p></div></div></div>
+      <div><div class="slot">Amulet &amp; Belt</div>
+        <div class="tt rare"><div class="tt-head">Queen's Favour · Procession Cord<small>Amber Amulet · Heavy Belt</small></div><div class="tt-body">
+          <p class="mod">+110 / +120 to maximum Life</p><p class="mod">25% increased Stun Threshold (belt implicit)</p><p class="mod">Accuracy, armour, resistances, attributes</p>
+          <div class="sep"></div><p class="hint">Gem levels 21–40 need bonuses. It's unconfirmed whether an ascendancy-granted skill benefits.</p></div></div></div>
+    </div>
+    <h3>Alternatives</h3>
+    <ul class="clean">
+      <li><b>Lamellar Mail</b> (rare body): a Str/Dex base with a 15% cooldown recovery implicit in the 1.0 data.</li>
+      <li><b>Wandering Reliquary</b> (unique Steel Plate): 50% of physical damage prevented is recouped as life, which helps against the swarm's own hits.</li>
+      <li>Cooldown recovery from runes: Farrul's Rune of the Chase and Uhtred's Sidereus (10%, boots).</li>
+    </ul>
+  </section>
+
+  <section id="damage">
+    <div class="sec-head"><h2>Damage</h2><div class="orn"><i></i></div>
+      <p class="sec-sub">The 1.0 client has no base damage for the swarm. Patch 1.0 removed the "base Physical Damage" line it had in 0.5.x, which ranged from 6–9 to 171–256.</p></div>
+    <div class="formula">DPS per enemy = <i>B</i> × Attack% × (1 + increased) × (1 + 0.02 × stacks) × more × (1 + CDR) / 0.3</div>
+    <div class="grid2">
+      <div class="scroll" style="max-height:none">
+        <table>
+          <tr><th>Gem 20 · 50 stacks</th><th>Damage per second</th></tr>
+          <tr><td>No cooldown recovery, no increased damage</td><td class="num">5.2 × B</td></tr>
+          <tr><td>+ Corrupted Lifeforce (15% more)</td><td class="num">6.0 × B</td></tr>
+          <tr><td>+ 42% cooldown recovery (tree + quality)</td><td class="num">8.5 × B</td></tr>
+          <tr><td>+ PoB gear: 117% cooldown recovery</td><td class="num">13.0 × B</td></tr>
+        </table>
+      </div>
+      <div class="frame">
+        <h3 style="margin-top:0">Where the base damage went</h3>
+        <ul class="clean">
+          <li><b>Game files:</b> the only per-level values are the attack-damage % and the self-damage numbers.</li>
+          <li><b>poe2db / poe2k (1.0):</b> neither lists a base, and poe2k's patch history shows the line was removed.</li>
+          <li><b>Path of Building:</b> no data for the skill on master or dev.</li>
+          <li><b>Measure it yourself:</b> the skill shows an average hit in its in-game tooltip. Divide that by the Attack Damage % to get <i>B</i>.</li>
+        </ul>
+        <p class="hint">For scale only: with 0.5.x's level-20 base (213.5 average), 8.5 × B would be about 1,800 DPS per enemy. That's speculative.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pob">
+    <div class="sec-head"><h2>Path of Building</h2><div class="orn"><i></i></div>
+      <p class="sec-sub">PoE2 PoB, tree 0_5. PoB doesn't simulate Queen's Procession, so the DPS it shows is Rapid Assault only.</p></div>
+    <div class="frame">
+      <div class="row">
+        <button class="btn" id="copyPob" type="button">Copy import code</button>
+        <a class="btn ghost" href="pob/locust_swarm_ritualist_pob.txt" download>Download .txt</a>
+        <a class="btn ghost" href="pob/locust_swarm_ritualist.xml" download>Download build .xml</a>
+        <span id="copyMsg" class="ok"></span>
+      </div>
+      <textarea id="pobCode" readonly rows="5" aria-label="Path of Building import code"></textarea>
+    </div>
+  </section>
 
   <footer>
-    Sources: <code>PassiveSkills</code> (AscendancyHuntress3Notable8 / Small7), <code>QuestFlags</code> 5708, <code>GrantedEffects</code> 9649,
-    <code>GrantedEffectStatSets</code> 9635, <code>GrantedEffectStatSetsPerLevel</code>, <code>GrantedEffectsPerLevel</code>,
-    <code>queens_procession_reservation.csd</code>, <code>RitualRuneTypes</code> Queen1, <code>ClientStrings</code> RitualSacrificeConsumeQueen,
-    <code>Metadata/Monsters/VaalMonsters/ViperNapuatzi/ViperNapuatziAzmeriRitual.ot</code>, <code>metadata/passiveskillgraph.psg</code>. Attack damage = 100% + BaseMultiplier/100.
+    <p><b style="color:var(--gold)">Sources</b>, from the patch 1.0 game client:</p>
+    <ul class="clean">
+      <li><b>Unlock and ascendancy:</b> <code>PassiveSkills</code>, <code>QuestFlags</code> 5708, <code>ClientStrings</code> RitualSacrificeConsumeQueen, <code>RitualRuneTypes</code> Queen1, <code>ViperNapuatziAzmeriRitual.ot</code>, <code>passiveskillgraph.psg</code>.</li>
+      <li><b>Skill stats:</b> <code>GrantedEffects</code> 9649, <code>GrantedEffectStatSets</code> 9635, <code>GrantedEffectStatSetsPerLevel</code>, <code>GrantedEffectsPerLevel</code>, <code>GrantedEffectQualityStats</code>, <code>queens_procession_reservation.csd</code>.</li>
+    </ul>
+    <p>Art and game data © Grinding Gear Games. A fan project, not affiliated with GGG. Source code and the datamining tool are on <a href="https://github.com/BunkerWars/poe2-ritualist-secret">GitHub</a>.</p>
   </footer>
 </main>
+
 <script>
 const DATA = [[1,1.0,25,6,9],[2,3.452,27,7,11],[3,6.767,30,8,12],[4,10.308,33,9,14],[5,14.075,36,11,16],[6,18.068,38,12,18],[7,22.287,41,13,20],[8,26.732,43,15,23],[9,31.403,46,17,25],[10,36.3,48,18,27],[11,41.423,50,20,30],[12,46.772,53,22,33],[13,52.347,55,24,36],[14,58.148,58,26,39],[15,64.175,61,28,42],[16,70.428,64,30,45],[17,76.907,67,32,48],[18,83.612,71,34,52],[19,90.543,74,37,55],[20,97.7,78,39,59],[21,105.083,82,42,63],[22,112.692,86,44,67],[23,120.527,90,47,71],[24,128.588,95,50,75],[25,136.875,100,53,79],[26,145.388,104,56,83],[27,154.127,110,59,88],[28,163.092,115,62,92],[29,172.283,121,65,97],[30,181.7,127,68,102],[31,191.343,133,71,107],[32,201.212,140,75,112],[33,211.307,147,78,117],[34,221.628,154,82,122],[35,232.175,162,85,128],[36,242.948,170,89,133],[37,253.947,179,93,139],[38,265.172,188,97,145],[39,276.623,197,100,151],[40,288.3,207,104,157]];
 const BASE_INTERVAL = 0.3, MAX_STACKS = 50, PER_STACK = 2;
 const $ = id => document.getElementById(id);
 const tbody = document.querySelector('#tbl tbody');
 tbody.innerHTML = DATA.map(([l, a, m, lo, hi]) =>
-  `<tr data-l="${l}"><td>${l}</td><td>${a}</td><td>${m}%</td><td>${lo}–${hi}</td><td>${((lo + hi) / 2 / BASE_INTERVAL).toFixed(0)}</td></tr>`).join('');
+  `<tr data-l="${l}"><td>${l}</td><td>${a}</td><td class="num">${m}%</td><td>${lo}–${hi}</td><td>${((lo + hi) / 2 / BASE_INTERVAL).toFixed(0)}</td></tr>`).join('');
 
-function card(value, label) { return `<div class="stat"><b>${value}</b><span>${label}</span></div>`; }
+function card(value, label, bad) { return `<div class="stat${bad ? ' bad' : ''}"><b>${value}</b><span>${label}</span></div>`; }
 
 function update() {
   const lvl = +$('lvl').value;
@@ -191,13 +469,13 @@ function update() {
   const more = 1 + stacks * PER_STACK / 100;
   $('lvlOut').textContent = lvl;
   $('cards').innerHTML =
-    card(`${mult}%`, 'Attack damage multiplier') +
+    card(`${mult}%`, 'Attack damage') +
     card(`×${more.toFixed(2)}`, `More damage at ${stacks} stacks`) +
     card(`${(mult * more).toFixed(0)}%`, 'Effective multiplier') +
-    card(`${interval.toFixed(3)} s`, `Hit interval (${(1 / interval).toFixed(2)}/s)`) +
-    card(`${lo}–${hi}`, 'Self damage per hit') +
-    card(`${((lo + hi) / 2 / interval).toFixed(0)}/s`, 'Avg self damage while hitting') +
-    card(`${(MAX_STACKS * interval).toFixed(1)} s`, 'Time to 50 stacks');
+    card(`${interval.toFixed(3)} s`, `Hit interval · ${(1 / interval).toFixed(2)}/s`) +
+    card(`${(MAX_STACKS * interval).toFixed(1)} s`, 'Time to 50 stacks') +
+    card(`${lo}–${hi}`, 'Self damage per hit', true) +
+    card(`${((lo + hi) / 2 / interval).toFixed(0)}/s`, 'Self damage while hitting', true);
   for (const tr of tbody.rows) tr.classList.toggle('sel', +tr.dataset.l === lvl);
 }
 ['lvl', 'cdr', 'stk'].forEach(id => $(id).addEventListener('input', update));
