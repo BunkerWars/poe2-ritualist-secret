@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathOfBuilding2>
+<Build level="90" targetVersion="0_1" className="Huntress" ascendClassName="Ritualist" mainSocketGroup="1" viewMode="TREE" characterLevelAutoMode="false"></Build>
+<Tree activeSpec="1"><Spec title="Locust Swarm Ritualist" treeVersion="0_5" classId="8" ascendClassId="3" classInternalId="8" ascendancyInternalId="Huntress3" secondaryAscendClassId="0" nodes="1140,2864,3339,4364,5710,6015,6529,7049,7721,8406,8569,8810,9737,10909,11037,11672,11776,12451,13279,13828,14091,14926,15443,15507,16168,16484,16489,17077,18742,18923,19442,19546,20397,22556,22661,23036,23736,23993,24813,24922,25170,25374,26324,26532,26786,27726,27950,28510,28556,30100,30233,30820,31566,31903,31928,32194,32416,33751,34058,34367,34785,35028,35265,35426,35739,36365,36629,37046,37258,37612,37629,38323,38779,38813,38856,40783,41646,42017,42250,42410,42981,44605,44659,44836,45585,45969,46023,46034,46358,47150,47177,48006,48305,48401,48568,48670,48774,49357,50423,50459,50574,50609,51299,51463,53443,53589,54232,54818,55478,55617,55933,56910,56935,57039,57710,58090,59208,59376,59480,59767,59881,62732" masteryEffects=""><Overrides><AttributeOverride strNodes="1140,6015,8569,11672,15507,16484,18923,25374,28510,31903,34058,35426,37258,37629,38856,41646,44659,46034,47177,48401,48670,50423,53589,54818,56935,59376" dexNodes="2864,8406,10909,13279,16168,16489,24922,26786,28556,32194,35265,36629,37612,38323,40783,42250,45969,46358,48305,48568,49357,51299,54232,55933,57710,59881" intNodes=""/></Overrides></Spec></Tree>
+<Skills activeSkillSet="1" defaultGemLevel="normalMaximum" defaultGemQuality="0" sortGemsByDPS="true" showSupportGemTypes="ALL" sortGemsByDPSField="CombinedDPS" showLegacyGems="false"><SkillSet id="1" title="Default">
+<Skill enabled="true" includeInFullDPS="true" label="Bossing: Rapid Assault" set1="true" set2="true" mainActiveSkill="1" mainActiveSkillCalcs="1"><Gem nameSpec="Rapid Assault" skillId="RapidAssaultPlayer" gemId="Metadata/Items/Gems/SkillGemRapidAssault" level="20" quality="20" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1"/><Gem nameSpec="Brutality III" skillId="SupportBrutalityPlayerThree" gemId="Metadata/Items/Gems/SupportGemBrutalityThree" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1"/><Gem nameSpec="Close Combat II" skillId="SupportCloseCombatPlayerTwo" gemId="Metadata/Items/Gems/SupportGemCloseCombatTwo" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1"/><Gem nameSpec="Rapid Attacks III" skillId="SupportRapidAttacksPlayerThree" gemId="Metadata/Items/Gems/SupportGemMartialTempoThree" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1"/><Gem nameSpec="Bleed III" skillId="SupportBleedPlayerThree" gemId="Metadata/Items/Gems/SupportGemLacerateThree" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1"/></Skill>
+<Skill enabled="true" includeInFullDPS="false" label="Bleed payoff: Blood Hunt" set1="true" set2="true" mainActiveSkill="1" mainActiveSkillCalcs="1"><Gem nameSpec="Blood Hunt" skillId="BloodHuntPlayer" gemId="Metadata/Items/Gems/SkillGemBloodHunt" level="20" quality="20" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1"/><Gem nameSpec="Heavy Swing" skillId="SupportMeleePhysicalDamagePlayer" gemId="Metadata/Items/Gems/SupportGemHeavySwing" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1"/><Gem nameSpec="Life Leech II" skillId="SupportLifeLeechPlayerTwo" gemId="Metadata/Items/Gems/SupportGemLifeThiefTwo" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1"/></Skill>
+<Skill enabled="true" includeInFullDPS="false" label="Mobility: Disengage" set1="true" set2="true" mainActiveSkill="1" mainActiveSkillCalcs="1"><Gem nameSpec="Disengage" skillId="DisengagePlayer" gemId="Metadata/Items/Gems/SkillGemDisengage" level="20" quality="20" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1"/></Skill>
+<Skill enabled="true" includeInFullDPS="false" label="Queen's Procession (q20 = +10% CDR) - skill not in PoB, supports only" set1="true" set2="true" mainActiveSkill="1" mainActiveSkillCalcs="1"><Gem nameSpec="Cooldown Recovery II" skillId="SupportCooldownRecoveryPlayerTwo" gemId="Metadata/Items/Gems/SupportGemIngenuityTwo" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1"/><Gem nameSpec="Physical Mastery" skillId="SupportPhysicalMasteryPlayer" gemId="Metadata/Items/Gems/SupportGemPhysicalMastery" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1"/><Gem nameSpec="Heft" skillId="SupportHeftPlayer" gemId="Metadata/Items/Gem/SupportGemHeft" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1"/><Gem nameSpec="Culling Strike II" skillId="SupportCullingStrikePlayerTwo" gemId="Metadata/Items/Gem/SupportGemCullingStrikeTwo" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1"/></Skill>
+</SkillSet></Skills>
+<Notes>Locust Swarm Ritualist - Queen's Procession (hidden Ritualist notable "Devotion to the King")
+THEORYCRAFT, untested. Path of Building does not simulate Queen's Procession (the node shows "Grants Skill: Queen's Procession" but no skill data exists in PoB), so the DPS shown is for Rapid Assault only.
+
+Unlock: allocate As the Whispers Demand (Ritual Sacrifice) -&gt; roll a Queen's Ritual (Atlas: Mysterious Rites, Traveller's Woe) -&gt; kill the Queen in the Mists -&gt; Ritual Sacrifice her corpse ("You have proven your Devotion to the King").
+
+Ascendancy order: 1) Movement Speed &gt; As the Whispers Demand  2) Physical Damage &gt; Corrupted Lifeforce  3) Reduced Spirit &gt; Unfurled Finger  4) keep 2 points until unlocked, then Movement Speed &gt; Devotion to the King.
+
+Queen's Procession gem 20: 78% attack damage, hits every 0.3s in 3m, +2% more dmg per Swarm's Advance (max 50 = +100%), you take 39-59 phys per hit, 0 Spirit. Cooldown recovery speeds up hits (tree: Volatile Catalyst, Multitasking, Authority = 32%).
+Defence: Polished Iron, Feel no Pain, Titan's Determination, Favourable Odds (stun threshold), Taut Flesh + Endured Suffering (recoup), In the Thick of It / Hard to Kill / Relentless (regen).
+Bosses: Rapid Assault (bleed) into Blood Hunt. Disengage for mobility.
+Tree: 112/113 points (level 90). Attribute nodes split Str/Dex - adjust for gear.
+Gear: Edyrn's Tusks (Cannot be Heavy Stunned while Sprinting - the 1.0 version; PoB's copy of the item is older, so that line may show as unsupported), Crest of Ardura (30-50% CDR), rare spear for bosses, 3 rings via Unfurled Finger. Rares are example targets, not real items.
+Queen's Procession quality: +0.5% Cooldown Recovery Rate per 1% quality (20% = +10%). PoB can't apply it because the skill isn't in PoB.
+Total swarm CDR with this gear: tree 32% + Crest 50% + gloves 25% + quality 10% = 117% -&gt; one hit every 0.138s (7.2 hits/s), 50 stacks in ~6.9s.
+Base hit damage: not in the 1.0 client files (0.5.x had 6-9 .. 171-256 base Physical, removed in 1.0). Read the in-game skill tooltip average hit and divide by the Attack Damage % to get it.</Notes><Items activeItemSet="1" useSecondWeaponSet="false" showStatDifferences="true"><Item id="1">Rarity: RARE
+Swarm Lance
+Grand Spear
+Item Level: 82
+Quality: 20
+Implicits: 2
+Grants Skill: Spear Throw
+25% increased Melee Strike Range with this weapon
+170% increased Physical Damage
+Adds 28 to 48 Physical Damage
++3 to Level of all Melee Skills
+18% increased Attack Speed
++280 to Accuracy Rating
+Leeches 8% of Physical Damage as Life</Item><Item id="2">Rarity: UNIQUE
+Crest of Ardura
+Jingling Crest Shield
+Implicits: 1
+Grants Skill: Raise Shield
+80% increased Armour and Energy Shield
++15 to Intelligence
+40% increased Mana Regeneration Rate
+50% increased Cooldown Recovery Rate</Item><Item id="3">Rarity: UNIQUE
+Edyrn's Tusks
+Iron Cuirass
+Implicits: 0
+160% increased Armour
+Cannot be Heavy Stunned while Sprinting
+Possessed by Spirit Of The Boar
+20 to 30 Physical Thorns damage</Item><Item id="4">Rarity: RARE
+Locust Crown
+Champion Helm
+Item Level: 82
+Quality: 20
+Implicits: 0
++120 to maximum Life
+90% increased Armour and Evasion
++35% to Fire Resistance
++35% to Cold Resistance
++150 to Stun Threshold</Item><Item id="5">Rarity: RARE
+Hive Grip
+War Wraps
+Item Level: 82
+Quality: 20
+Implicits: 0
++100 to maximum Life
+Adds 9 to 16 Physical Damage to Attacks
++250 to Accuracy Rating
++35% to Lightning Resistance
+25% increased Cooldown Recovery Rate</Item><Item id="6">Rarity: RARE
+Mist Stride
+Covered Sabatons
+Item Level: 82
+Quality: 20
+Implicits: 0
+30% increased Movement Speed
++110 to maximum Life
++35% to Cold Resistance
++30% to Chaos Resistance
++30 to Strength</Item><Item id="7">Rarity: RARE
+Queen's Favour
+Amber Amulet
+Item Level: 82
+Implicits: 1
++15 to Strength
++110 to maximum Life
++30 to Dexterity
++300 to Accuracy Rating
++30% to Chaos Resistance</Item><Item id="8">Rarity: RARE
+Blood Coil
+Ruby Ring
+Item Level: 82
+Implicits: 1
++30% to Fire Resistance
++90 to maximum Life
+Adds 8 to 15 Physical Damage to Attacks
++35% to Lightning Resistance
++25 to Dexterity</Item><Item id="9">Rarity: RARE
+Blood Loop
+Sapphire Ring
+Item Level: 82
+Implicits: 1
++30% to Cold Resistance
++90 to maximum Life
+Adds 8 to 15 Physical Damage to Attacks
++35% to Fire Resistance
++25 to Strength</Item><Item id="10">Rarity: RARE
+Blood Band
+Topaz Ring
+Item Level: 82
+Implicits: 1
++30% to Lightning Resistance
++90 to maximum Life
+Adds 8 to 15 Physical Damage to Attacks
++30% to Chaos Resistance
++200 to Accuracy Rating</Item><Item id="11">Rarity: RARE
+Procession Cord
+Heavy Belt
+Item Level: 82
+Implicits: 1
+25% increased Stun Threshold
++120 to maximum Life
++300 to Armour
++35% to Fire Resistance
++30 to Strength</Item><ItemSet id="1" useSecondWeaponSet="false"><Slot name="Weapon 1" itemId="1"/><Slot name="Weapon 2" itemId="2"/><Slot name="Body Armour" itemId="3"/><Slot name="Helmet" itemId="4"/><Slot name="Gloves" itemId="5"/><Slot name="Boots" itemId="6"/><Slot name="Amulet" itemId="7"/><Slot name="Ring 1" itemId="8"/><Slot name="Ring 2" itemId="9"/><Slot name="Ring 3" itemId="10"/><Slot name="Belt" itemId="11"/></ItemSet></Items>
+</PathOfBuilding2>
